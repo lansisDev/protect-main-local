@@ -1,198 +1,199 @@
-# 🛡️ Protect Main - Protección Completa de Rama Principal
 
-Script para configurar protección robusta de la rama `main`, bloqueando commits, pushes y **merges directos**.
+# 🛡️ Protect Main - Complete Main Branch Protection
 
-## ✨ Características
+Script to set up robust protection for the `main` branch, blocking direct commits, pushes, and **merges**.
 
-- 🚫 **Bloquea commits directos** en rama main
-- 🚫 **Bloquea push directo** a rama main  
-- 🚫 **Bloquea merges directos** en rama main (NUEVO)
-- 🔒 **Hooks automáticos** de Git (pre-commit, pre-push, pre-merge-commit)
-- 🛠️ **Alias seguros** para operaciones Git
-- 💡 **Mensajes informativos** con flujos alternativos
-- ✅ **Fuerza uso de Pull Requests** para cambios en main
+## ✨ Features
 
-## 🚀 Instalación y Uso
+- 🚫 **Blocks direct commits** on main branch
+- 🚫 **Blocks direct push** to main branch
+- 🚫 **Blocks direct merges** on main branch (NEW)
+- 🔒 **Automatic Git hooks** (pre-commit, pre-push, pre-merge-commit)
+- 🛠️ **Safe aliases** for Git operations
+- 💡 **Informative messages** with alternative workflows
+- ✅ **Enforces Pull Requests** for changes to main
 
-### Instalación global
+## 🚀 Installation and Usage
+
+### Global installation
 ```bash
-# Hacer ejecutable y crear enlace global
+# Make executable and create global link
 chmod +x protect-main.sh
 sudo ln -sf $(pwd)/protect-main.sh /usr/local/bin/protect-main
 
-# Usar desde cualquier repositorio
+# Use from any repository
 protect-main
 ```
 
-### Uso directo
+### Direct usage
 ```bash
-# Ejecutar desde el directorio del proyecto
+# Run from the project directory
 ./protect-main.sh
 ```
 
-## 🔒 Protecciones Implementadas
+## 🔒 Implemented Protections
 
-### 1. 🚫 Hook Pre-commit
-Bloquea commits directos en main:
+### 1. 🚫 Pre-commit Hook
+Blocks direct commits on main:
 ```bash
-$ git commit -m "cambio en main"
-🚫 COMMIT BLOQUEADO: No puedes hacer commits directos en la rama 'main'
-💡 Usa ramas de feature para tus cambios
-🔄 Cambia a una rama de feature: git checkout -b feature/mi-cambio
-🚀 O usa jira-pr: jira-pr LAN-123
+$ git commit -m "change on main"
+🚫 COMMIT BLOCKED: You cannot commit directly to the 'main' branch
+💡 Use feature branches for your changes
+🔄 Switch to a feature branch: git checkout -b feature/my-change
+🚀 Or use jira-pr: jira-pr LAN-123
 ```
 
-### 2. 🚫 Hook Pre-push  
-Bloquea push directo a main:
+### 2. 🚫 Pre-push Hook
+Blocks direct push to main:
 ```bash
 $ git push origin main
-🚫 PUSH BLOQUEADO: No puedes hacer push directo a la rama 'main'
-💡 Usa Pull Requests para cambios en main
+🚫 PUSH BLOCKED: You cannot push directly to the 'main' branch
+💡 Use Pull Requests for changes to main
 ```
 
-### 3. 🚫 Hook Pre-merge-commit (NUEVO)
-Bloquea merges directos en main:
+### 3. 🚫 Pre-merge-commit Hook (NEW)
+Blocks direct merges on main:
 ```bash
-$ git merge feature/mi-rama
-🚫 MERGE BLOQUEADO: No puedes hacer merge directo en la rama 'main'
-💡 Los merges a main deben hacerse vía Pull Request
-🔄 Workflow correcto:
-   1. Crear feature branch: git checkout -b feature/mi-cambio
-   2. Hacer cambios y commits en la feature branch  
-   3. Push de la feature branch: git push origin feature/mi-cambio
-   4. Crear Pull Request en GitHub
+$ git merge feature/my-branch
+🚫 MERGE BLOCKED: You cannot merge directly into the 'main' branch
+💡 Merges to main must be done via Pull Request
+🔄 Correct workflow:
+   1. Create feature branch: git checkout -b feature/my-change
+   2. Make changes and commits in the feature branch
+   3. Push the feature branch: git push origin feature/my-change
+   4. Create Pull Request on GitHub
 ```
 
-## 🛠️ Alias Seguros Creados
+## 🛠️ Created Safe Aliases
 
-### Comandos básicos seguros:
+### Basic safe commands:
 ```bash
-git safe-commit -m "mensaje"    # Commit seguro (no en main)
-git safe-push                   # Push seguro (no desde main)
-git safe-merge feature-branch   # Merge seguro (no en main)
-git safe-pull                   # Pull seguro (restringido en main)
+git safe-commit -m "message"    # Safe commit (not on main)
+git safe-push                   # Safe push (not from main)
+git safe-merge feature-branch   # Safe merge (not on main)
+git safe-pull                   # Safe pull (restricted on main)
 ```
 
-### Comandos de gestión:
+### Management commands:
 ```bash
-git check-branch                # Ver rama actual
-git new-feature mi-funcionalidad # Nueva rama desde main actualizado
-git quick-branch mi-rama        # Nueva rama rápida
-git update-main                 # Actualizar main de forma segura
+git check-branch                # Show current branch
+git new-feature my-feature      # New branch from updated main
+git quick-branch my-branch      # Quick new branch
+git update-main                 # Safely update main
 ```
 
-## 💡 Flujos de Trabajo Recomendados  
+## 💡 Recommended Workflows
 
-### 🎯 Flujo manual completo:
+### 🎯 Full manual workflow:
 ```bash
-# 1. Actualizar main de forma segura
+# 1. Safely update main
 git update-main
 
-# 2. Crear nueva feature branch
-git new-feature mi-nueva-funcionalidad
+# 2. Create new feature branch
+git new-feature my-new-feature
 
-# 3. Hacer cambios y commits
-git safe-commit -m "feat: implementar nueva funcionalidad"
+# 3. Make changes and commits
+git safe-commit -m "feat: implement new feature"
 
-# 4. Push de la feature branch
+# 4. Push the feature branch
 git safe-push
 
-# 5. Crear Pull Request en GitHub web
+# 5. Create Pull Request on GitHub web
 ```
 
-### 🚀 Flujo automatizado con jira-pr:
+### 🚀 Automated workflow with jira-pr:
 ```bash
-# Automatiza todo el proceso desde un ticket de Jira
+# Automates the whole process from a Jira ticket
 jira-pr LAN-123
 ```
 
-## 🔧 Casos de Uso y Ejemplos
+## 🔧 Use Cases and Examples
 
-### ✅ Operaciones permitidas:
+### ✅ Allowed operations:
 ```bash
-# En cualquier rama que NO sea main
-git checkout feature/mi-rama
-git commit -m "cambios"         # ✅ Permitido
-git push                        # ✅ Permitido  
-git merge otra-feature          # ✅ Permitido
-git pull                        # ✅ Permitido
+# On any branch that is NOT main
+git checkout feature/my-branch
+git commit -m "changes"         # ✅ Allowed
+git push                        # ✅ Allowed
+git merge another-feature       # ✅ Allowed
+git pull                        # ✅ Allowed
 ```
 
-### ❌ Operaciones bloqueadas:
+### ❌ Blocked operations:
 ```bash
-# En rama main
+# On main branch
 git checkout main
-git commit -m "cambio"          # ❌ Bloqueado por pre-commit
-git push                        # ❌ Bloqueado por pre-push
-git merge feature/algo          # ❌ Bloqueado por pre-merge-commit
-git pull origin main           # ❌ Restringido por safe-pull
+git commit -m "change"          # ❌ Blocked by pre-commit
+git push                        # ❌ Blocked by pre-push
+git merge feature/something     # ❌ Blocked by pre-merge-commit
+git pull origin main            # ❌ Restricted by safe-pull
 ```
 
 ## 🐛 Troubleshooting
 
-### Problema: "Hook no se ejecuta"
+### Problem: "Hook does not run"
 ```bash
-# Verificar que los hooks existen y son ejecutables
+# Check that hooks exist and are executable
 ls -la .git/hooks/pre-*
 chmod +x .git/hooks/pre-commit .git/hooks/pre-push .git/hooks/pre-merge-commit
 ```
 
-### Problema: "Quiero deshabilitar temporalmente"
+### Problem: "I want to temporarily disable"
 ```bash
-# Renombrar hooks temporalmente
+# Temporarily rename hooks
 mv .git/hooks/pre-commit .git/hooks/pre-commit.disabled
-mv .git/hooks/pre-push .git/hooks/pre-push.disabled  
+mv .git/hooks/pre-push .git/hooks/pre-push.disabled
 mv .git/hooks/pre-merge-commit .git/hooks/pre-merge-commit.disabled
 
-# Rehabilitar después
+# Re-enable later
 mv .git/hooks/pre-commit.disabled .git/hooks/pre-commit
 mv .git/hooks/pre-push.disabled .git/hooks/pre-push
 mv .git/hooks/pre-merge-commit.disabled .git/hooks/pre-merge-commit
 ```
 
-### Problema: "Necesito mergear urgentemente"
+### Problem: "I urgently need to merge"
 ```bash
-# Opción 1: Usar GitHub Web (RECOMENDADO)
-# - Crear PR y mergear desde interfaz web
+# Option 1: Use GitHub Web (RECOMMENDED)
+# - Create PR and merge from web interface
 
-# Opción 2: Bypass temporal (SOLO EMERGENCIAS)
-git merge --no-verify feature/mi-rama  # Omite hooks
+# Option 2: Temporary bypass (EMERGENCIES ONLY)
+git merge --no-verify feature/my-branch  # Skips hooks
 ```
 
-## ⚠️ Consideraciones Importantes
+## ⚠️ Important Considerations
 
-### 🎯 **Objetivo Principal**
-Forzar que **TODOS** los cambios a main pasen por Pull Request, garantizando:
-- 👥 **Code Review obligatorio**
-- 🧪 **CI/CD automático** 
-- 📚 **Historial limpio** y trazable
-- 🛡️ **Protección contra errores** humanos
+### 🎯 **Main Goal**
+Enforce that **ALL** changes to main go through Pull Request, ensuring:
+- 👥 **Mandatory Code Review**
+- 🧪 **Automatic CI/CD**
+- 📚 **Clean and traceable history**
+- 🛡️ **Protection against human errors**
 
-### 🔄 **Actualización de Main**  
-- ✅ **Correcto**: `git update-main` (solo fetch)
-- ❌ **Incorrecto**: `git pull` en main (puede hacer merge)
-- 💡 **Razón**: Main debe actualizarse solo via Pull Request
+### 🔄 **Updating Main**
+- ✅ **Correct**: `git update-main` (fetch only)
+- ❌ **Incorrect**: `git pull` on main (may merge)
+- 💡 **Reason**: Main should only be updated via Pull Request
 
-### 🚀 **Integración con Herramientas**
-- Compatible con `jira-pr LAN-123`
-- Funciona con cualquier flujo de CI/CD
-- Respeta configuraciones de branch protection de GitHub
+### 🚀 **Tool Integration**
+- Compatible with `jira-pr LAN-123`
+- Works with any CI/CD workflow
+- Respects GitHub branch protection settings
 
-## 📈 Beneficios
+## 📈 Benefits
 
-### Para el equipo:
-- 🛡️ **Rama main siempre estable**
-- 👥 **Code review obligatorio**
-- 📊 **Historial Git limpio**
-- 🚫 **Previene accidentes**
+### For the team:
+- 🛡️ **Main branch always stable**
+- 👥 **Mandatory code review**
+- 📊 **Clean Git history**
+- 🚫 **Prevents accidents**
 
-### Para el proyecto:
-- 🧪 **CI/CD siempre ejecuta**
-- 📚 **Documentación automática** via PRs
-- 🔍 **Trazabilidad completa** de cambios
-- ⚡ **Despliegues más seguros**
+### For the project:
+- 🧪 **CI/CD always runs**
+- 📚 **Automatic documentation** via PRs
+- 🔍 **Complete change traceability**
+- ⚡ **Safer deployments**
 
-## 🔗 Ver También
+## 🔗 See Also
 
-- [jira-pr](../create-pr-from-jira.sh) - Automatización completa de PR desde Jira
-- [GitHub Branch Protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/defining-the-mergeability-of-pull-requests/about-protected-branches) - Protección a nivel servidor
+- [jira-pr](../create-pr-from-jira.sh) - Complete PR automation from Jira
+- [GitHub Branch Protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/defining-the-mergeability-of-pull-requests/about-protected-branches) - Server-level protection
